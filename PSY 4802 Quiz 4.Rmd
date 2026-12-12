@@ -1,0 +1,203 @@
+---
+title: "PSY 4802 Quiz 4"
+author: "Soma Enomoto"
+date: "2026-12-09"
+output: html_document
+---
+
+Instructions: Fix the code below so that all code runs and you can knit your file. 
+
+```{r}
+library(tidyverse)
+library(jtools)
+library(ggplot2)
+library(dplyr)
+
+```
+
+
+1. 
+```{r}
+library(viridis)
+library("palmerpenguins")
+names(penguins)
+
+ggplot(penguins, aes(bill_length_mm, bill_depth_mm, color=island))+geom_point()+scale_color_viridis(option="mako", discrete=TRUE)+theme(legend.position="top")
+
+
+```
+
+2. load the penguins data set from R and create a scatter plot with a regression line that includes the variables sex and bill length and change the shape of each data point
+```{r}
+#loaded the dataset in the first question
+
+Dat_pen<- penguins
+
+#keep bill-depth
+ggplot(Dat_pen, aes(bill_depth_mm, bill_length_mm, color = sex))+geom_point(shape = 4)+geom_smooth(method="lm")
+
+#contain only sex and bill_length
+ggplot(Dat_pen, aes(as.numeric(sex), bill_length_mm))+geom_point(aes(shape = sex))+geom_smooth(method="lm")
+
+
+```
+
+3.
+```{r}
+library(readr)
+spotifyDat <- read_csv("spotifyDat Fall26.csv")
+
+spotifyDatWide <- pivot_wider(spotifyDat, id_cols = "artist", names_from= "song", values_from="popularity")
+
+```
+
+4. 
+```{r}
+
+ggplot(spotifyDat, aes(as.factor(artist), fill = as.factor(artist)))+ geom_bar(color= "black")+ theme(axis.text.x = element_text(angle = 90, size = 4), legend.position = "none")+ labs(x= "Artist", y= "Number of Songs", title= "Number of Songs by Each Artist")
+
+```
+
+5.
+
+```{r}
+ggplot(spotifyDat, aes(popularity, tempo, color = danceability)) + geom_point() + scale_color_viridis(option = "plasma")+theme(legend.position = "top")
+
+```
+
+6. 
+```{r}
+#Makes new column in mtcars dataset that distinguishes if a car is fuel efficient or not
+
+library("car")
+view(mtcars)
+
+mtcars$fuelEfficient<- NA
+names(mtcars)
+
+for (car in 1:nrow(mtcars)) {
+  if (mtcars$mpg[car] > 20){mtcars$fuelEfficient[car]<- "Yes"
+  } else {mtcars$fuelEfficient[car] <- "No"
+  }    
+}
+
+print(mtcars$fuelEfficient)
+
+view(mtcars)
+
+```
+
+7.create a facet wrap graph to generate a scatterplot of mpg and hp based on the number of cylinders a car has
+```{r}
+
+ggplot(mtcars,aes(mpg,hp)) + geom_point() + theme_minimal() + facet_wrap(~ cyl)
+
+```
+
+8.
+
+```{r}
+
+ggplot(mtcars, aes(mpg, hp))+geom_col()+theme_apa()
+
+#use geom_col or
+
+ggplot(mtcars, aes(mpg, hp))+geom_point()+theme_apa()
+#scatter plot ver
+
+```
+
+
+
+9. scenario: Change the column names of the sleep dataset.
+```{r}
+data(sleep)
+colnames(sleep)[1]<- "extra sleep"
+
+names(sleep)
+```
+
+10. Create a bar graph seperated and fully colored in by gender
+
+```{r}
+
+ggplot(starwars, aes(eye_color, fill = gender))+geom_bar()+theme(axis.text.x = element_text(angle = 90))+facet_wrap(~gender)
+```
+
+11.
+```{r}
+library(modeest)
+starwars %>% summarise("meanMass" = mean(mass, na.rm = TRUE), "medianMass" = median(mass, na.rm = TRUE), "modeMass" = mfv(mass,na.rm = TRUE))
+
+```
+
+12.
+```{r}
+ggplot(starwars, aes(x = height, y = mass, color = species)) +
+  geom_point() +
+  scale_color_viridis(discrete = TRUE, option = "magma",name = "species")+theme(legend.position = "right") 
+```
+
+13. Create and save a function that divides all numbers in a column by 10. Test it on the starwars mass column.
+```{r}
+divByTen<- function(number){number/10}
+starwars$mass<- divByTen(starwars$mass)
+
+#starwars$mass<- dplyr::starwars$mass
+```
+
+14.
+```{r}
+#return the original values
+starwars$mass<- dplyr::starwars$mass
+
+avgmass <- mean(starwars$mass, na.rm = TRUE)
+avgmass
+
+
+```
+
+15.
+```{r}
+ggplot2::diamonds
+
+#flipped the axes because it made more sense to me
+ggplot(diamonds, aes(cut, price))+ geom_point()+theme_apa()
+
+
+#used box-plot
+ggplot(diamonds, aes(cut, price))+ geom_boxplot()+theme_apa()
+
+
+```
+
+16.
+```{r}
+a1 <- aov(price~ cut*color, data = diamonds)
+summary(a1)
+
+#DV: price
+```
+
+17.
+```{r}
+data("ChickWeight")
+view(ChickWeight)
+
+
+ChickWeightWide <- ChickWeight|> pivot_wider(id_cols= c(Chick, Diet), names_from = "Time", values_from = "weight", names_prefix = "Day")
+
+view(ChickWeightWide)
+
+```
+
+18.
+```{r}
+data("billboard")
+
+billborad_updated<- billboard %>%separate(date.entered, into = c("year", "month", "day"), sep="-")
+
+names(billborad_updated)
+view(billborad_updated)
+
+```
