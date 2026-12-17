@@ -1,0 +1,214 @@
+---
+title: "PSY 4802 Quiz 5"
+author: "Soma Enomoto"
+date: "2026-12-16"
+output: html_document
+---
+## Questions 
+
+1. Evaluate the following expressions: 
+
+a) 4 minus 3 times 2
+
+```{r}
+
+4 - 3*2
+
+```
+
+b) the square root of 125 divided by five squared 
+
+```{r}
+
+sqrt(125) / 5^2
+```
+
+c) find the sum of 7 and 6 and multiply by 13
+
+```{r}
+sum_ss <- 7+6
+finalanswer<- sum_ss*13
+print(finalanswer)
+
+#or
+
+(6+7)*13
+```
+
+2) create variables that contain the following information: 
+
+a) a variable containing your favorite number
+
+```{r}
+My_fav_num<-  6  
+My_fav_num   #output
+```
+
+b) a list containing your top three favorite foods
+
+```{r}
+my_fav_foods<- list("pizza", "ramen", "curry")
+my_fav_foods
+```
+
+c) a vector with the numbers between 17 and 350
+
+```{r}
+vec<- seq (17, 350, 1)
+vec
+#or 
+
+vec_<- 17:350
+vec_
+```
+
+d) a vector with odd numbers between 67 and 137
+
+```{r}
+vec2<- seq(67, 137, 2)
+vec2
+```
+
+e) a list with the words "I can do this" and "I can't do this" alternating six times
+
+```{r}
+
+#list_can_cant<- list(rep(c("I can do this", "I can't do this"), 6))
+
+list_can_cant<- rep(list("I can do this", "I can't do this"), 6)
+list_can_cant
+
+```
+
+
+3) Evaluate the following logical statements
+
+a) 3 times 4 is not equal to 6 plus 7
+
+```{r}
+
+3*4 != 6+7
+```
+
+b) 4 squared is greater than 3 and 5 is less than 9 
+
+```{r}
+4^2 > 3 & 5 < 9
+```
+
+c) 12 divided by 2 is less than 5 or 4 is greater than 3
+
+```{r}
+12 / 2 < 5 | 4>3
+```
+
+4) import the world happiness survey 2025 data (see assignment in R)
+
+```{r}
+library(readr)
+
+happiness_data<- read_csv("worldhappinessreport2025.csv")
+```
+
+5) print the column names in the dataset
+
+```{r}
+colnames(happiness_data)
+```
+
+6) summarize the generosity column
+
+```{r}
+summary(happiness_data$generosity)
+
+```
+
+
+7) find the average perceived corruption value
+
+```{r}
+mean(happiness_data$perceptionsofCorruption, na.rm = TRUE)
+
+```
+
+8) Open the mtcars dataset
+
+```{r}
+data("mtcars")
+Dat<- mtcars
+```
+
+9) describe the data in the mtcars dataset
+
+```{r}
+summary(Dat)
+str(Dat)
+```
+
+**The mtcars data-set consists of 32 observations and 11 numerically coded variables. This means that the data-set include 32 different cars information by 11 categories. i.e., observations represent each car with the variables explaining various aspects of each, such as design and functions. The variables include mpg, cyl, disp, hp, drat, wt, qsec, vs, am, gear, and carb.**
+
+10) What kind of variable is present in the am column? How do you know? 
+
+**Dichotomous categorical variable (coded o = automatic, 1 = manual). I can identify it as a dichotomous variable by looking directly at the dataset. For more details, I simply searched in the Help section in R, which explains what the am variable represents. **
+
+11) how many values are in the dataset? 
+```{r}
+ncol(Dat)*nrow(Dat)
+#11*32, result was 352
+
+```
+
+**352 values in this dataset**
+
+12) create a scatterplot of mpg vs hp
+
+```{r}
+library(ggplot2)
+library(jtools)
+
+ggplot(Dat, aes(hp, mpg))+geom_point()+theme_apa()
+```
+
+13) Add a regression line to your graph in 12
+
+```{r}
+ggplot(Dat, aes(hp, mpg))+geom_point()+theme_apa()+geom_smooth(method = "lm")
+```
+
+14) create a bar graph of the gear column
+
+```{r}
+
+ggplot(Dat, aes(gear))+geom_bar()+theme_apa()
+```
+
+15) open the chickweight dataset
+
+```{r}
+data("ChickWeight")
+
+View(ChickWeight)
+```
+
+16) What format is the chickweight dataset in? 
+
+**Long data** 
+
+17) create a subset of data for Chick 4
+
+```{r}
+library(dplyr)
+
+chickenDat<- ChickWeight
+
+chick_4<- filter(chickenDat, Chick == 4)
+
+```
+
+18) change the chickweight dataset from long to wide
+
+```{r}
+library(tidyverse)
+wide_chick<- pivot_wider(chickenDat, id_cols = c("Chick", "Diet"), names_from = "Time" , values_from = "weight", names_prefix = "Day")
+```
+
